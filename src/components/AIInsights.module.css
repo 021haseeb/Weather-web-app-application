@@ -1,0 +1,429 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: inherit;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(0, 123, 255, 0.3);
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.aiIcon {
+  font-size: 3rem;
+  color: #007bff;
+  margin-bottom: 15px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.headerIcon {
+  font-size: 3rem;
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.header h2 {
+  margin: 0 0 10px 0;
+  color: inherit;
+  font-size: 2rem;
+}
+
+.header p {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 1.1rem;
+}
+
+.insightsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.insightCard {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border-left: 4px solid;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.insightCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.insightHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.insightIcon {
+  font-size: 2rem;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.insightMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.category {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+
+.confidence {
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.insightTitle {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+  color: inherit;
+}
+
+.insightSummary {
+  margin: 0 0 15px 0;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.5;
+}
+
+.impactIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.impactDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.impactText {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.detailModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.detailContent {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.detailHeader {
+  display: flex;
+  align-items: flex-start;
+  padding: 25px 25px 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.detailIcon {
+  font-size: 2.5rem;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.detailMeta {
+  flex: 1;
+}
+
+.detailMeta h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+  color: inherit;
+}
+
+.detailBadges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.detailCategory {
+  padding: 4px 10px;
+  border-radius: 15px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detailConfidence {
+  padding: 4px 10px;
+  background-color: rgba(0, 123, 255, 0.1);
+  border-radius: 15px;
+  color: #007bff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.5);
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #dc3545;
+}
+
+.detailBody {
+  padding: 25px;
+}
+
+.detailSummary {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 20px 0;
+  color: inherit;
+}
+
+.detailDescription {
+  margin-bottom: 25px;
+}
+
+.detailDescription h4 {
+  margin: 0 0 10px 0;
+  color: #007bff;
+  font-size: 1.1rem;
+}
+
+.detailDescription p {
+  margin: 0;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.detailMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.metricLabel {
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.metricValue {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.aiInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 25px;
+  background-color: rgba(0, 123, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.infoIcon {
+  font-size: 2rem;
+  color: #007bff;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.aiInfo h3 {
+  margin: 0 0 10px 0;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
+.aiInfo p {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.8);
+  line-height: 1.6;
+}
+
+/* Dark theme adjustments */
+:global(.app.dark) .header p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+:global(.app.dark) .insightCard {
+  background-color: rgba(26, 26, 26, 0.8);
+}
+
+:global(.app.dark) .confidence {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:global(.app.dark) .insightSummary {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+:global(.app.dark) .detailContent {
+  background-color: rgba(26, 26, 26, 0.95);
+}
+
+:global(.app.dark) .detailMeta h3 {
+  color: #f8f9fa;
+}
+
+:global(.app.dark) .detailDescription p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+:global(.app.dark) .metricLabel {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+:global(.app.dark) .aiInfo {
+  background-color: rgba(0, 123, 255, 0.2);
+}
+
+:global(.app.dark) .aiInfo p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .insightsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .detailModal {
+    padding: 15px;
+  }
+
+  .detailContent {
+    max-height: 90vh;
+  }
+
+  .detailHeader {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .detailIcon {
+    margin-right: 0;
+    align-self: center;
+  }
+
+  .detailMeta {
+    text-align: center;
+  }
+
+  .detailMetrics {
+    grid-template-columns: 1fr;
+  }
+
+  .aiInfo {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .infoIcon {
+    align-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h2 {
+    font-size: 1.5rem;
+  }
+
+  .insightCard {
+    padding: 15px;
+  }
+
+  .detailBody {
+    padding: 20px;
+  }
+
+  .detailMeta h3 {
+    font-size: 1.3rem;
+  }
+}

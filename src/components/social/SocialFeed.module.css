@@ -1,0 +1,134 @@
+.container {
+  min-height: calc(100vh - 200px);
+  padding-bottom: 80px;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.subtitle {
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+.tabs {
+  width: 100%;
+}
+
+.tabsHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.radiusSelect {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.radiusSelect:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--primary);
+}
+
+.feed {
+  min-height: 300px;
+}
+
+.postsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.loadingState,
+.errorState,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  gap: 1rem;
+  color: var(--muted-foreground);
+}
+
+.emptyState h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 40;
+}
+
+.fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.signInPrompt {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 5rem;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  z-index: 30;
+}
+
+@media (max-width: 640px) {
+  .tabsHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .signInPrompt {
+    left: 1rem;
+    right: 1rem;
+    bottom: 5rem;
+  }
+
+  .fab {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}

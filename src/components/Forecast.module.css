@@ -1,0 +1,258 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: inherit;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(0, 123, 255, 0.3);
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  background-color: rgba(255, 69, 58, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 69, 58, 0.3);
+}
+
+.retryButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.retryButton:hover {
+  background-color: #0056b3;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  margin: 0;
+  color: inherit;
+}
+
+.viewToggle {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 25px;
+  padding: 3px;
+}
+
+.toggleButton {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.toggleButton.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.chartContainer {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.chartContainer h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: inherit;
+  text-align: center;
+}
+
+.forecastList {
+  display: grid;
+  gap: 15px;
+}
+
+.forecastItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.forecastItem:hover {
+  transform: translateY(-2px);
+}
+
+.time, .date {
+  font-weight: 500;
+  color: inherit;
+  min-width: 80px;
+}
+
+.icon {
+  font-size: 1.5rem;
+  text-align: center;
+  min-width: 40px;
+}
+
+.temp {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: inherit;
+  text-align: center;
+  min-width: 50px;
+}
+
+.tempRange {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.tempMax {
+  font-weight: 600;
+  color: #ff6b6b;
+}
+
+.tempMin {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.description {
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.details {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.detail svg {
+  color: #007bff;
+}
+
+/* Dark theme adjustments */
+:global(.app.dark) .toggleButton {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+:global(.app.dark) .tempMin {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:global(.app.dark) .description {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+:global(.app.dark) .detail {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .forecastItem {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .details {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .time, .date, .icon, .temp {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .viewToggle {
+    width: 100%;
+  }
+
+  .toggleButton {
+    flex: 1;
+  }
+
+  .forecastList {
+    gap: 10px;
+  }
+
+  .forecastItem {
+    padding: 12px 15px;
+  }
+
+  .details {
+    gap: 10px;
+  }
+}
